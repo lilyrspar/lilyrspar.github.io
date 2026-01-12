@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fairy Dust Hackers</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb);
+        background-size: 400% 400%;
+        animation: bg 10s infinite alternate;
+        font-family: "EB Garamond", cursive;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    @keyframes bg {
+        from { background-position: 0% 50%; }
+        to { background-position: 100% 50%; }
+    }
+
+    h1 {
+        margin-top: 30px;
+        font-size: 2.6em;
+        color: white;
+        text-shadow: 
+            0 0 10px pink,
+            0 0 20px hotpink,
+            0 0 40px gold;
+        animation: shimmer 2s infinite alternate;
+    }
+
+    @keyframes shimmer {
+        from { transform: scale(1); }
+        to { transform: scale(1.05); }
+    }
+
+    .names {
+        font-size: 1.5em;
+        color: white;
+        text-shadow: 0 0 10px gold;
+        margin-bottom: 10px;
+    }
+
+    p {
+        color: white;
+        font-size: 1.2em;
+        text-shadow: 0 0 8px white;
+    }
+
+    img {
+        margin-top: 20px;
+        border-radius: 20px;
+        box-shadow: 0 0 40px gold;
+    }
+
+    a {
+        color: hotpink;
+        font-weight: bold;
+        text-shadow: 0 0 10px pink;
+    }
+
+    /* FAIRY DUST */
+    .dust {
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        background: radial-gradient(circle, gold, hotpink);
+        border-radius: 50%;
+        pointer-events: none;
+        animation: dustFloat 1.5s forwards;
+    }
+
+    @keyframes dustFloat {
+        0% {
+            opacity: 1;
+            transform: scale(1) translate(0, 0);
+        }
+        100% {
+            opacity: 0;
+            transform: scale(3) translate(-20px, -40px);
+        }
+    }
+
+    /* Falling fairy dust */
+    .falling {
+        position: absolute;
+        top: -10px;
+        width: 6px;
+        height: 6px;
+        background: gold;
+        border-radius: 50%;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>✨ Fairy Dust Hackers ✨</h1>
+
+<div class="names">
+    Lily Spar • Eric Frawley • Clara Fouser • Laura McNamara
+</div>
+
+<p>Welcome to our webpage!</p>
+
+<p>
+    We are <a href="https://en.wikipedia.org/wiki/Hackers_(film)">HACKERS</a>
+    but make it ✨ magical ✨
+</p>
+
+<img src="https://www.shutterstock.com/image-photo/little-child-typing-on-keyboardselective-260nw-173128877.jpg"
+     alt="Child in glasses hacking">
+
+<script>
+    /* Mouse fairy dust */
+    document.addEventListener("mousemove", e => {
+        const dust = document.createElement("div");
+        dust.className = "dust";
+        dust.style.left = e.pageX + "px";
+        dust.style.top = e.pageY + "px";
+        document.body.appendChild(dust);
+
+        setTimeout(() => dust.remove(), 1500);
+    });
+
+    /* Falling fairy dust rain */
+    setInterval(() => {
+        const fall = document.createElement("div");
+        fall.className = "falling";
+        fall.style.left = Math.random() * window.innerWidth + "px";
+        fall.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(fall);
+
+        setTimeout(() => fall.remove(), 5000);
+    }, 100);
+</script>
+
+</body>
+</html>
